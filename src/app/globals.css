@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+@theme {
+    --font-sans: var(--font-outfit);
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+    *,
+    ::after,
+    ::before,
+    ::backdrop,
+    ::file-selector-button {
+        border-color: var(--color-gray-200, currentcolor);
+    }
+}
+
+@utility no-scrollbar {
+    /* Chrome, Safari and Opera */
+    &::-webkit-scrollbar {
+        display: none;
+    }
+
+    -ms-overflow-style: none;
+    /* IE and Edge */
+    scrollbar-width: none;
+    /* Firefox */
+}
+
+@layer base {
+    img {
+        @apply inline-block;
+    }
+}
+
+:root,
+body,
+html {
+    height: 100%;
+}
+
+.BG {
+    background-image: url("https://cdn.jsdelivr.net/gh/Aruh1/hsr-show@main/public/bg.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.Blur-BG {
+    background-image: url("https://cdn.jsdelivr.net/gh/Aruh1/hsr-show@main/public/blur-bg.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.Fade-BG {
+    background-image: url("https://cdn.jsdelivr.net/gh/Aruh1/hsr-show@main/public/fade-bg.png");
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.Fade-Blur-BG {
+    background-image: url("https://cdn.jsdelivr.net/gh/Aruh1/hsr-show@main/public/fade-blur-bg.png");
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.black-blur {
+    background-color: rgba(0, 0, 0, 0.3);
+}
+
+/* Animation Keyframes */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse-dot {
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+}
+
+/* Animation Utilities */
+@utility animate-fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+}
+
+@utility animate-slide-up {
+    animation: slideUp 0.5s ease-out forwards;
+}
+
+@utility animate-slide-up-delay {
+    animation: slideUp 0.5s ease-out 0.1s forwards;
+    opacity: 0;
+}
+
+@utility animate-slide-up-delay-2 {
+    animation: slideUp 0.5s ease-out 0.2s forwards;
+    opacity: 0;
+}
+
+@utility animate-pulse-dot {
+    animation: pulse-dot 1.5s ease-in-out infinite;
+}
+
+/* Button Component */
+@utility btn {
+    display: flex;
+    cursor: pointer;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.5rem;
+    background-color: rgb(41 37 36);
+    padding: 0.25rem 0.75rem;
+    transition-property: all;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 200ms;
+
+    &:hover {
+        background-color: rgb(68 64 60);
+    }
+
+    &:active {
+        transform: scale(0.98);
+    }
+
+    &:focus-visible {
+        outline: 2px solid rgb(168 85 247);
+        outline-offset: 2px;
+    }
+}
+
+/* Focus Ring Utility */
+@utility focus-ring {
+    &:focus-visible {
+        outline: 2px solid rgb(168 85 247);
+        outline-offset: 2px;
+    }
+}
