@@ -17,30 +17,39 @@ const Profile = () => {
     const [data, setData] = useState<ProfileData | null>(null);
     const [character, setCharacter] = useState<Character | null>(null);
     const [selected, setSelected] = useState<number | null>(0);
-    const [hideUID, setHideUID] = useState(false);
-    const [blur, setBlur] = useState(false);
-    const [savedUID, setSavedUID] = useState("");
-    const [savedBuilds, setSavedBuilds] = useState<SavedBuild[]>([]);
+    const [hideUID, setHideUID] = useState(
+        () => typeof window !== "undefined" && JSON.parse(localStorage.getItem("hideUID") || "false")
+    );
+    const [blur, setBlur] = useState(
+        () => typeof window !== "undefined" && JSON.parse(localStorage.getItem("backgroundBlur") || "false")
+    );
+    const [savedUID, setSavedUID] = useState(() =>
+        typeof window !== "undefined" ? localStorage.getItem("uid") || "" : ""
+    );
+    const [savedBuilds, setSavedBuilds] = useState<SavedBuild[]>(() => {
+        if (typeof window === "undefined") return [];
+        if (!localStorage.getItem("savedBuilds")) {
+            localStorage.setItem("savedBuilds", JSON.stringify([]));
+        }
+        return JSON.parse(localStorage.getItem("savedBuilds")!);
+    });
     const [buildName, setBuildName] = useState("");
     const [showSavedBuilds, setShowSavedBuilds] = useState(false);
     const [customImage, setCustomImage] = useState<string | null>(null);
-    const [substatDistribution, setSubstatDistribution] = useState(false);
-    const [allTraces, setAllTraces] = useState(false);
-    const [lang, setLang] = useState("en");
+    const [substatDistribution, setSubstatDistribution] = useState(
+        () => typeof window !== "undefined" && JSON.parse(localStorage.getItem("substatDistribution") || "false")
+    );
+    const [allTraces, setAllTraces] = useState(
+        () => typeof window !== "undefined" && JSON.parse(localStorage.getItem("allTraces") || "false")
+    );
+    const [lang] = useState(() =>
+        typeof window !== "undefined" ? localStorage.getItem("lang") || "en" : "en"
+    );
     const params = useParams();
     const uid = params.uid as string;
     const nickname = data?.player.nickname;
     const signature = data?.player.signature;
     const platform = data?.detailInfo?.platform;
-
-    useEffect(() => {
-        setHideUID(JSON.parse(localStorage.getItem("hideUID") || "false"));
-        setBlur(JSON.parse(localStorage.getItem("backgroundBlur") || "false"));
-        setSubstatDistribution(JSON.parse(localStorage.getItem("substatDistribution") || "false"));
-        setAllTraces(JSON.parse(localStorage.getItem("allTraces") || "false"));
-        setSavedUID(localStorage.getItem("uid") || "");
-        setLang(localStorage.getItem("lang") || "en");
-    }, []);
 
     const linkUID = useCallback(() => {
         localStorage.setItem("uid", uid);
@@ -65,6 +74,7 @@ const Profile = () => {
                     if (res.ok) {
                         const data = await res.json();
                         setData(data);
+                        setCharacter(data.characters[0]);
                         return; // Successful fetch, exit the function
                     }
 
@@ -99,19 +109,6 @@ const Profile = () => {
         };
         fetchData();
     }, [uid, router]);
-
-    useEffect(() => {
-        if (data) {
-            setCharacter(data?.characters[0]);
-        }
-    }, [data]);
-
-    useEffect(() => {
-        if (!localStorage.getItem("savedBuilds")) {
-            localStorage.setItem("savedBuilds", JSON.stringify([]));
-        }
-        setSavedBuilds(JSON.parse(localStorage.getItem("savedBuilds")));
-    }, []);
 
     const saveBuild = useCallback(() => {
         if (!buildName) {
